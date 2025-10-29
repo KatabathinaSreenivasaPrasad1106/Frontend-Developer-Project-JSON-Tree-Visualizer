@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>JSON Tree Visualizer — Large Single File</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="Frontend-Developer-Project-JSON-Tree-Visualizer.css" />
+</head>
+<body>
+
+  <div class="title">JSON Tree Visualizer</div>
+
+  <div class="app-card" role="application" aria-labelledby="json-title">
+    <div class="left" aria-label="JSON Editor">
+      <div class="field-label">Paste or type JSON data</div>
+      <textarea id="jsonInput" aria-label="JSON input area" spellcheck="false"></textarea>
+
+      <div class="actions-row" style="margin-top:6px;">
+        <button id="generateBtn" class="btn" title="Generate tree from JSON">Generate Tree</button>
+        <button id="sampleBtn" class="btn secondary" title="Load sample JSON">Load Sample</button>
+        <button id="exportBtn" class="btn secondary" title="Export tree as PNG">Export PNG</button>
+        <div style="flex:1"></div>
+        <div class="legend" aria-hidden="true">
+          <div class="chip"><span style="width:12px;height:12px;background:var(--node-obj);display:inline-block;border-radius:4px"></span>Object</div>
+          <div class="chip"><span style="width:12px;height:12px;background:var(--node-arr);display:inline-block;border-radius:4px"></span>Array</div>
+          <div class="chip"><span style="width:12px;height:12px;background:var(--node-prim);display:inline-block;border-radius:4px"></span>Primitive</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right" aria-label="Tree Canvas">
+      <div class="top-controls" role="toolbar">
+        <input id="searchInput" placeholder="$.user.address.city" aria-label="Search by JSON path" />
+        <button id="searchBtn" class="btn secondary">Search</button>
+        <div class="toggle-wrap" aria-hidden="false">
+          <div class="toggle-text">Dark/Light</div>
+          <label class="switch" title="Toggle theme">
+            <input id="themeToggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="canvas" id="canvas" tabindex="0" aria-label="JSON tree canvas">
+        <svg id="connectorSVG" width="2000" height="2000" aria-hidden="true" focusable="false"></svg>
+        <div id="nodeLayer" style="position:relative; width:2000px; height:2000px;"></div>
+      </div>
+    </div>
+  </div>
+  <div id="debug" style="max-width:1100px;margin:18px auto;color:var(--muted);font-size:14px;display:none;"></div>
+
+  <script src="Frontend-Developer-Project-JSON-Tree-Visualizer.js"></script>
+</body>
+</html>
